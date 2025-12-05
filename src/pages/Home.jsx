@@ -2,8 +2,11 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import bannerImg from "../assets/banner.png";
 import NewsSection from "../components/NewsSection";
+import useLiturgiaDoDia from "../hooks/useLiturgiaDoDia";
 
 export default function Home() {
+  const { liturgia, loading, error } = useLiturgiaDoDia();
+
   return (
     <div className="min-h-screen bg-[#FFFFFF] flex flex-col">
       <Header />
@@ -30,31 +33,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Liturgia do Dia */}
+      {loading && <p className="text-center mt-6">Carregando liturgia do dia...</p>}
+      {error && <p className="text-center mt-6 text-red-500">Erro ao carregar a liturgia do dia.</p>}
+      {liturgia && (
+        <section className="px-6 py-10 max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-4 text-gray-800">Evangelho do Dia</h2>
+          <div className="bg-white shadow-lg rounded-xl p-6 border">
+            <p className="text-gray-700 mb-4">{liturgia.leituras.evangelho[0].referencia}</p>
+            <p className="text-gray-700 mb-4">{liturgia.leituras.evangelho[0].titulo}</p>
+            <p className="text-gray-600">{liturgia.leituras.evangelho[0].texto}</p>
+            <button className="mt-4 px-4 py-2 bg-[#FF6B6B] text-white rounded-lg hover:bg-[#E95353]">
+              Ler Evangelho Completo
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* Bloco de notícias */}
       <NewsSection />
-
-      {/* ---------------------- SEÇÕES NOVAS ---------------------- */}
-
-      {/* Evangelho do dia */}
-      <section className="px-6 py-10 max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-4 text-gray-800">Evangelho do Dia</h2>
-        <div className="bg-white shadow-lg rounded-xl p-6 border">
-          <p className="text-gray-700 mb-4">
-            “Naquele tempo, Jesus disse aos seus discípulos…” (Jo 15, 9-17)
-          </p>
-          <p className="text-gray-600">
-            Reflexão: O amor de Deus se revela quando permanecemos unidos a Cristo.
-          </p>
-          <button className="mt-4 px-4 py-2 bg-[#FF6B6B] text-white rounded-lg hover:bg-[#E95353]">
-            Ler Evangelho Completo
-          </button>
-        </div>
-      </section>
 
       {/* Meditações */}
       <section className="px-6 py-10 max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold mb-4 text-gray-800">Meditações</h2>
-
         <div className="grid md:grid-cols-2 gap-6">
           {/* Escrita */}
           <div className="p-6 border shadow rounded-xl bg-white">
@@ -85,7 +86,6 @@ export default function Home() {
         <h2 className="text-3xl font-bold mb-6 text-gray-800">
           Salmos & Frases Inspiradoras
         </h2>
-
         <div className="grid md:grid-cols-3 gap-6">
           {[
             "“O Senhor é meu pastor e nada me faltará.” – Sl 23",
@@ -111,9 +111,7 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-6">
           {[1, 2, 3].map((item) => (
             <div key={item} className="p-6 bg-white border shadow rounded-xl">
-              <h3 className="text-xl font-semibold">
-                Título do Artigo {item}
-              </h3>
+              <h3 className="text-xl font-semibold">Título do Artigo {item}</h3>
               <p className="text-gray-600 mt-3">
                 Pequena descrição sobre o conteúdo bíblico ou teológico...
               </p>
@@ -128,7 +126,6 @@ export default function Home() {
       {/* Vídeos & Podcasts */}
       <section className="px-6 py-10 max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold mb-4 text-gray-800">Vídeos & Podcasts</h2>
-
         <div className="grid md:grid-cols-2 gap-6">
           <iframe
             className="w-full h-64 rounded-xl shadow"
@@ -145,7 +142,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Rodapé */}
       <Footer />
     </div>
   );
