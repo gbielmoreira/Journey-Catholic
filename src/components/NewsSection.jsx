@@ -23,7 +23,9 @@ export default function NewsSection() {
   return (
     <section className="py-12 bg-[#F4F4F4]">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-[#2A4D69] mb-6">Notícias Recentes</h2>
+        <h2 className="text-3xl font-bold text-[#2A4D69] mb-6">Perguntas que ninguém responde:</h2>
+        <h3 className="text-lg md:text-xl font-medium text-[#2A4D69] max-w-prose leading-relaxed mb-8">
+          Espaço para dúvidas sobre fé, Deus, sofrimento e vida cristã, com respostas simples e humanas.</h3>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {newsData.map((news, index) => (
             <NewsCard key={index} title={news.title} summary={news.summary} />

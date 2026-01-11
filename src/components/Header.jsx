@@ -4,7 +4,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="bg-[#6EC1E4] text-white shadow-md">
+    <header  className="bg-gold text-siteText">
       <div className="container mx-auto flex justify-between items-center p-4">
 
         {/* Logo */}
@@ -45,21 +45,21 @@ export default function Header() {
         <nav className="hidden md:block">
           <ul className="flex space-x-6 text-lg">
             <li><a href="/" className="hover:text-[#F4D35E]">Home</a></li>
-            <li><a href="/oracoes" className="hover:text-[#F4D35E]">Orações</a></li>
-            <li><a href="/catequese" className="hover:text-[#F4D35E]">Catequese Online</a></li>
-            <li><a href="/santos" className="hover:text-[#F4D35E]">Santos</a></li>
+            <li><a href="/fe-na-vida-real" className="hover:text-[#F4D35E]">Fé na Vida Real</a></li>
+            <li><a href="/recomecar" className="hover:text-[#F4D35E]">Recomeçar</a></li>
+            <li><a href="/pedidos-de-oracao" className="hover:text-[#F4D35E]">Pedidos de Oração</a></li>
           </ul>
         </nav>
       </div>
 
       {/* Menu Mobile (abre quando clicar no hambúrguer) */}
       {menuOpen && (
-        <nav className="md:hidden bg-[#6EC1E4] px-6 pb-4">
+        <nav className="md:hidden bg-[#6EC1E4] px-6 pb-4 bg-gold text-siteText">
           <ul className="flex flex-col space-y-4 text-lg">
             <li><a href="/" onClick={() => setMenuOpen(false)} className="hover:text-[#F4D35E]">Home</a></li>
-            <li><a href="/oracoes" onClick={() => setMenuOpen(false)} className="hover:text-[#F4D35E]">Orações</a></li>
-            <li><a href="/catequese" onClick={() => setMenuOpen(false)} className="hover:text-[#F4D35E]">Catequese Online</a></li>
-            <li><a href="/santos" onClick={() => setMenuOpen(false)} className="hover:text-[#F4D35E]">Santos</a></li>
+            <li><a href="/fe-na-vida-real" onClick={() => setMenuOpen(false)} className="hover:text-[#F4D35E]">Fé na Vida Real</a></li>
+            <li><a href="/recomecar" onClick={() => setMenuOpen(false)} className="hover:text-[#F4D35E]">Recomeçar</a></li>
+            <li><a href="/pedidos-de-oracao" onClick={() => setMenuOpen(false)} className="hover:text-[#F4D35E]">Pedidos de Oração</a></li>
           </ul>
         </nav>
       )}

@@ -21,7 +21,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
           <div className="text-center px-4">
             <h2 className="text-4xl font-bold text-[#F4D35E] mb-4">
-              Oração do Dia
+              Você não está sozinho
             </h2>
             <p className="text-white text-lg md:text-xl">
               "Senhor, ilumina meu coração e guia meus passos hoje..."
@@ -33,29 +33,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Liturgia do Dia */}
-      {loading && <p className="text-center mt-6">Carregando liturgia do dia...</p>}
-      {error && <p className="text-center mt-6 text-red-500">Erro ao carregar a liturgia do dia.</p>}
-      {liturgia && (
-        <section className="px-6 py-10 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold mb-4 text-gray-800">Evangelho do Dia</h2>
-          <div className="bg-white shadow-lg rounded-xl p-6 border">
-            <p className="text-gray-700 mb-4">{liturgia.leituras.evangelho[0].referencia}</p>
-            <p className="text-gray-700 mb-4">{liturgia.leituras.evangelho[0].titulo}</p>
-            <p className="text-gray-600">{liturgia.leituras.evangelho[0].texto}</p>
-            <button className="mt-4 px-4 py-2 bg-[#FF6B6B] text-white rounded-lg hover:bg-[#E95353]">
-              Ler Evangelho Completo
-            </button>
-          </div>
-        </section>
-      )}
-
       {/* Bloco de notícias */}
       <NewsSection />
 
       {/* Meditações */}
       <section className="px-6 py-10 max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-4 text-gray-800">Meditações</h2>
+        <h2 className="text-3xl font-bold mb-4 text-gray-800">1 Minuto com Deus</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {/* Escrita */}
           <div className="p-6 border shadow rounded-xl bg-white">
@@ -79,30 +62,27 @@ export default function Home() {
             </button>
           </div>
         </div>
+          {/* Liturgia do Dia */}
+          {loading && <p className="text-center mt-6">Carregando liturgia do dia...</p>}
+          {error && <p className="text-center mt-6 text-red-500">Erro ao carregar a liturgia do dia.</p>}
+          {liturgia && (
+            <section className="px-6 py-10 max-w-6xl mx-auto">
+              <h2 className="text-3xl font-bold mb-4 text-gray-800">Evangelho do Dia</h2>
+              <div className="bg-white shadow-lg rounded-xl p-6 border">
+                <p className="text-gray-700 mb-4">{liturgia.leituras.evangelho[0].referencia}</p>
+                <p className="text-gray-700 mb-4">{liturgia.leituras.evangelho[0].titulo}</p>
+                <p className="text-gray-600">{liturgia.leituras.evangelho[0].texto}</p>
+                <button className="mt-4 px-4 py-2 bg-[#FF6B6B] text-white rounded-lg hover:bg-[#E95353]">
+                  Ler Evangelho Completo
+                </button>
+              </div>
+            </section>
+          )}
       </section>
-
-      {/* Salmos & Frases */}
-      <section className="px-6 py-10 max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6 text-gray-800">
-          Salmos & Frases Inspiradoras
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            "“O Senhor é meu pastor e nada me faltará.” – Sl 23",
-            "“Tudo posso naquele que me fortalece.” – Fl 4,13",
-            "“Entrega teu caminho ao Senhor...” – Sl 37",
-          ].map((text, i) => (
-            <div key={i} className="p-4 border rounded-xl bg-gray-50 shadow">
-              <p className="italic text-gray-700">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Artigos */}
+     {/* Artigos */}
       <section className="px-6 py-10 max-w-6xl mx-auto">
         <div className="flex justify-between mb-4">
-          <h2 className="text-3xl font-bold text-gray-800">Artigos Recentes</h2>
+          <h2 className="text-3xl font-bold text-gray-800">Histórias Reais</h2>
           <a href="#" className="text-[#FF6B6B] font-medium hover:underline">
             Ver todos
           </a>
@@ -120,25 +100,6 @@ export default function Home() {
               </button>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Vídeos & Podcasts */}
-      <section className="px-6 py-10 max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-4 text-gray-800">Vídeos & Podcasts</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          <iframe
-            className="w-full h-64 rounded-xl shadow"
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-            allowFullScreen
-          ></iframe>
-
-          <div className="p-6 bg-white border shadow rounded-xl">
-            <h3 className="text-xl font-semibold mb-2">Podcast da Semana</h3>
-            <audio controls className="w-full">
-              <source src="/audio/podcast.mp3" type="audio/mpeg" />
-            </audio>
-          </div>
         </div>
       </section>
 
